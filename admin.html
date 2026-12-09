@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保固網頁 - 視覺化管理後台</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .admin-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 680px;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section {
+      margin-bottom: 24px;
+      padding: 18px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background-color: #fafafa;
+    }
+    .section-title {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-box {
+      width: 100%;
+      min-height: 120px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .preview-box img {
+      max-width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+    }
+    input[type="file"] {
+      display: block;
+      margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%;
+      height: 110px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    .password-box {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .btn-clear {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-save {
+      width: 100%;
+      padding: 16px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-save:hover { background-color: #1d4ed8; }
+    .btn-save:disabled { background-color: #9ca3af; cursor: not-allowed; }
+    #msg {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+    .success { background: #dcfce7; color: #166534; }
+    .error { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<div class="admin-card">
+  <h1>
+    <span>保固網頁內容編輯後台</span>
+    <span style="font-size: 13px; font-weight: normal; color: #6b7280;">直接上傳圖片與修改公告</span>
+  </h1>
+
+  <!-- 1. 網頁大圖設定 -->
+  <div class="section">
+    <div class="section-title">
+      <span>1. 網頁上方大圖 (Banner)</span>
+      <button type="button" class="btn-clear" onclick="clearImage('banner')">移除目前大圖</button>
+    </div>
+    <div class="preview-box" id="bannerPreview">載入中...</div>
+    <input type="file" id="bannerInput" accept="image/*" onchange="handleFileSelect(event, 'banner')">
+    <small style="color: #6b7280;">建議寬度 800px ~ 1200px，支援 JPG / PNG 格式</small>
+  </div>
+
+  <!-- 2. 網頁背景圖設定 -->
+  <div class="section">
+    <div class="section-title">
+      <span>2. 整個網頁背景圖</span>
+      <button type="button" class="btn-clear" onclick="clearImage('bg')">移除目前背景</button>
+    </div>
+    <div class="preview-box" id="bgPreview">載入中...</div>
+    <input type="file" id="bgInput" accept="image/*" onchange="handleFileSelect(event, 'bg')">
+    <small style="color: #6b7280;">建議選擇滿版桌布比例圖片，系統會自動壓縮優化載入速度</small>
+  </div>
+
+  <!-- 3. 活動公告文字 -->
+  <div class="section">
+    <div class="section-title">
+      <span>3. 活動公告文字（可直接換行編輯）</span>
+    </div>
+    <textarea id="announcementInput" placeholder="請輸入要顯示在網頁上的活動公告或保固注意事項..."></textarea>
+  </div>
+
+  <!-- 4. 管理密碼驗證 -->
+  <div class="section password-box">
+    <div class="section-title" style="color: #1e40af;">
+      <span>4. 輸入後台管理密碼以儲存變更</span>
+    </div>
+    <input type="password" id="passwordInput" placeholder="請輸入試算表 B4 儲存格設定的密碼">
+  </div>
+
+  <button type="button" class="btn-save" id="saveBtn" onclick="saveChanges()">儲存並立即更新網頁</button>
+  <div id="msg"></div>
+</div>
+
+<script>
+  // 您的 Google Apps Script 網址
+  const SCRIPT_URL = "https://google.com";
+
+  let bannerData = { base64: null, mime: null, cleared: false };
+  let bgData = { base64: null, mime: null, cleared: false };
+
+  // 網頁開啟時，先讀取目前線上的設定與圖片
+  window.addEventListener("DOMContentLoaded", () => {
+    fetch(SCRIPT_URL)
+      .then(res => res.json())
+      .then(config => {
+        renderPreview("bannerPreview", config.bannerUrl, "目前未設定網頁大圖");
+        renderPreview("bgPreview", config.bgUrl, "目前未設定網頁背景圖");
+        document.getElementById("announcementInput").value = config.announcement || "";
+      })
+      .catch(() => {
+        document.getElementById("bannerPreview").innerText = "無法讀取目前設定";
+        document.getElementById("bgPreview").innerText = "無法讀取目前設定";
+      });
+  });
+
+  function renderPreview(elementId, url, emptyText) {
+    const box = document.getElementById(elementId);
+    if (url) {
+      box.innerHTML = `<img src="${url}" alt="預覽圖">`;
+    } else {
+      box.innerText = emptyText;
+    }
+  }
+
+  // 選取圖片時自動壓縮並產生即時預覽（避免手機拍照檔案過大導致上傳逾時）
+  function handleFileSelect(event, type) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const maxWidth = 1400; // 自動將超大照片縮放至適合網頁的寬度
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const mimeType = file.type === "image/png" ? "image/png" : "image/jpeg";
+        const dataUrl = canvas.toDataURL(mimeType, 0.85);
+        const base64String = dataUrl.split(",")[1];
+
+        if (type === "banner") {
+          bannerData = { base64: base64String, mime: mimeType, cleared: false };
+          renderPreview("bannerPreview", dataUrl, "");
+        } else {
+          bgData = { base64: base64String, mime: mimeType, cleared: false };
+          renderPreview("bgPreview", dataUrl, "");
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // 移除圖片按鈕
+  function clearImage(type) {
+    if (type === "banner") {
+      bannerData = { base64: null, mime: null, cleared: true };
+      document.getElementById("bannerInput").value = "";
+      renderPreview("bannerPreview", null, "已標記移除大圖（點擊下方儲存後生效）");
+    } else {
+      bgData = { base64: null, mime: null, cleared: true };
+      document.getElementById("bgInput").value = "";
+      renderPreview("bgPreview", null, "已標記移除背景圖（點擊下方儲存後生效）");
+    }
+  }
+
+  // 送出更新至 Google Apps Script
+  function saveChanges() {
+    const password = document.getElementById("passwordInput").value.trim();
+    const msgBox = document.getElementById("msg");
+    const saveBtn = document.getElementById("saveBtn");
+
+    if (!password) {
+      msgBox.style.display = "block";
+      msgBox.className = "error";
+      msgBox.innerText = "請先輸入後台管理密碼！";
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.innerText = "正在上傳圖片並更新設定，請稍候...";
+    msgBox.style.display = "none";
+
+    const payload = {
+      action: "updateConfig",
+      password: password,
+      announcement: document.getElementById("announcementInput").value,
+      bannerBase64: bannerData.base64,
+      bannerMime: bannerData.mime,
+      clearBanner: bannerData.cleared,
+      bgBase64: bgData.base64,
+      bgMime: bgData.mime,
+      clearBg: bgData.cleared
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(result => {
+      msgBox.style.display = "block";
+      if (result.status === "success") {
+        msgBox.className = "success";
+        msgBox.innerText = result.message;
+        // 重置待上傳狀態
+        bannerData.base64 = null;
+        bgData.base64 = null;
+      } else {
+        msgBox.className = "error";
+        msgBox.innerText = result.message;
+      }
+    })
+    .catch(() => {
+      msgBox.style.display = "block";
+      msgBox.className = "error";
+      msgBox.innerText = "連線發生錯誤，請檢查網路或確認 Apps Script 是否已重新部署。";
+    })
+    .finally(() => {
+      saveBtn.disabled = false;
+      saveBtn.innerText = "儲存並立即更新網頁";
+    });
+  }
+</script>
+
+</body>
+</html>
