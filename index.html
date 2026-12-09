@@ -27,15 +27,13 @@
       max-width: 460px;
       box-sizing: border-box;
     }
-    /* 網頁大圖樣式 */
     #bannerImg {
       width: 100%;
       border-radius: 8px;
       margin-bottom: 20px;
-      display: none; /* 預設隱藏，有設定網址才顯示 */
+      display: none;
       object-fit: cover;
     }
-    /* 活動公告區塊樣式 */
     #announcementBox {
       background-color: #eff6ff;
       border-left: 4px solid #2563eb;
@@ -45,8 +43,8 @@
       margin-bottom: 20px;
       font-size: 14px;
       line-height: 1.6;
-      white-space: pre-wrap; /* 保留試算表內的換行 */
-      display: none; /* 預設隱藏，有設定文字才顯示 */
+      white-space: pre-wrap;
+      display: none;
     }
     h2 {
       text-align: center;
@@ -55,7 +53,7 @@
       margin-bottom: 24px;
     }
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     label {
       display: block;
@@ -86,14 +84,12 @@
       font-weight: bold;
       cursor: pointer;
       transition: background-color 0.2s;
+      margin-top: 6px;
     }
-    button:hover {
-      background-color: #1d4ed8;
-    }
-    button:disabled {
-      background-color: #9ca3af;
-      cursor: not-allowed;
-    }
+    button:hover { background-color: #1d4ed8; }
+    button:disabled { background-color: #9ca3af; cursor: not-allowed; }
+    
+    /* 錯誤訊息樣式 */
     #statusMessage {
       margin-top: 18px;
       padding: 12px;
@@ -102,27 +98,73 @@
       text-align: center;
       display: none;
     }
-    .success {
-      background-color: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
     .error {
       background-color: #fee2e2;
       color: #991b1b;
       border: 1px solid #fca5a5;
+    }
+
+    /* 成功憑證卡片樣式（方便客戶截圖保存） */
+    #successReceipt {
+      margin-top: 20px;
+      background-color: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-radius: 10px;
+      padding: 20px;
+      display: none;
+    }
+    .receipt-header {
+      text-align: center;
+      color: #15803d;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .screenshot-tip {
+      background-color: #fef08a;
+      color: #854d0e;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      border: 1px dashed #eab308;
+    }
+    .receipt-details {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 14px;
+      border: 1px solid #bbf7d0;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #1f2937;
+    }
+    .receipt-row {
+      display: flex;
+      border-bottom: 1px solid #f3f4f6;
+      padding: 4px 0;
+    }
+    .receipt-row:last-child {
+      border-bottom: none;
+    }
+    .receipt-label {
+      font-weight: bold;
+      color: #4b5563;
+      width: 85px;
+      flex-shrink: 0;
+    }
+    .receipt-value {
+      color: #111827;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- 自動載入的大圖 -->
   <img id="bannerImg" src="" alt="活動大圖">
-  
   <h2>產品保固登錄</h2>
-  
-  <!-- 自動載入的活動公告 -->
   <div id="announcementBox"></div>
 
   <form id="warrantyForm">
@@ -135,48 +177,79 @@
       <input type="tel" id="phone" name="phone" placeholder="請輸入手機或市話" required>
     </div>
     <div class="form-group">
+      <label for="address">聯絡／安裝地址</label>
+      <input type="text" id="address" name="address" placeholder="請輸入完整地址" required>
+    </div>
+    <div class="form-group">
       <label for="serial">產品序號</label>
       <input type="text" id="serial" name="serial" placeholder="請輸入產品機身或保卡上的序號" required>
     </div>
     <button type="submit" id="submitBtn">提交保固資訊</button>
   </form>
+
+  <!-- 錯誤提示區 -->
   <div id="statusMessage"></div>
+
+  <!-- 登錄成功憑證卡片（提醒客戶截圖保存） -->
+  <div id="successReceipt">
+    <div class="receipt-header">✅ 產品保固已登錄成功！</div>
+    <div class="screenshot-tip">📸 請將此畫面「截圖保存」，作為您的保固憑證</div>
+    <div class="receipt-details">
+      <div class="receipt-row">
+        <span class="receipt-label">客戶姓名：</span>
+        <span class="receipt-value" id="resName"></span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">聯絡電話：</span>
+        <span class="receipt-value" id="resPhone"></span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">聯絡地址：</span>
+        <span class="receipt-value" id="resAddress"></span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">產品序號：</span>
+        <span class="receipt-value" id="resSerial" style="font-weight:bold; color:#2563eb;"></span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">登錄時間：</span>
+        <span class="receipt-value" id="resDate"></span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
+  // ⚠️ 請確認此處為您目前最新的 Apps Script /exec 網址
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFU0lOrobwCewqPMGVef9Gq-cQ01wEIN4ahC2S6e_trfNLrZMqzpqqx3z8PgthjANL/exec";
 
-  // 1. 網頁載入時，自動向 Google 試算表抓取大圖、背景圖與公告
+  // 1. 載入網頁設定
   window.addEventListener("DOMContentLoaded", function() {
     fetch(SCRIPT_URL)
       .then(response => response.json())
       .then(config => {
-        // 套用網頁大圖
         if (config.bannerUrl) {
           const banner = document.getElementById("bannerImg");
           banner.src = config.bannerUrl;
           banner.style.display = "block";
         }
-        // 套用網頁背景圖
         if (config.bgUrl) {
           document.body.style.backgroundImage = `url('${config.bgUrl}')`;
         }
-        // 套用活動公告文字
         if (config.announcement) {
           const box = document.getElementById("announcementBox");
           box.innerText = config.announcement;
           box.style.display = "block";
         }
       })
-      .catch(err => {
-        console.log("讀取網頁設定失敗或尚未設定：", err);
-      });
+      .catch(err => console.log("讀取網頁設定失敗：", err));
   });
 
-  // 2. 原本的表單送出與序號驗證功能
+  // 2. 表單送出與顯示截圖憑證
   const form = document.getElementById("warrantyForm");
   const submitBtn = document.getElementById("submitBtn");
   const statusMsg = document.getElementById("statusMessage");
+  const successReceipt = document.getElementById("successReceipt");
 
   form.addEventListener("submit", function(e) {
     e.preventDefault();
@@ -184,28 +257,34 @@
     submitBtn.disabled = true;
     submitBtn.innerText = "正在驗證產品序號，請稍候...";
     statusMsg.style.display = "none";
+    successReceipt.style.display = "none";
 
     const payload = {
       name: document.getElementById("name").value,
       phone: document.getElementById("phone").value,
+      address: document.getElementById("address").value,
       serial: document.getElementById("serial").value
     };
 
     fetch(SCRIPT_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     })
     .then(response => response.json())
     .then(result => {
-      statusMsg.style.display = "block";
-      if (result.status === "success") {
-        statusMsg.className = "success";
-        statusMsg.innerText = result.message;
-        form.reset();
+      if (result.status === "success" && result.receipt) {
+        // 填入憑證資料並顯示截圖提示卡片
+        document.getElementById("resName").innerText = result.receipt.name;
+        document.getElementById("resPhone").innerText = result.receipt.phone;
+        document.getElementById("resAddress").innerText = result.receipt.address;
+        document.getElementById("resSerial").innerText = result.receipt.serial;
+        document.getElementById("resDate").innerText = result.receipt.date;
+        
+        successReceipt.style.display = "block";
+        form.style.display = "none"; // 隱藏輸入表單，讓畫面更乾淨方便客戶直接截圖
       } else {
+        statusMsg.style.display = "block";
         statusMsg.className = "error";
         statusMsg.innerText = result.message;
       }
