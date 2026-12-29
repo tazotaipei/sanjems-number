@@ -5,391 +5,155 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>產品保固登錄系統</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: #f4f6f9;
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-    }
-    .container {
-      background: rgba(255, 255, 255, 0.96);
-      padding: 32px;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-      width: 100%;
-      max-width: 460px;
-      box-sizing: border-box;
-    }
-    #bannerImg {
-      width: 100%;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      display: none;
-      object-fit: cover;
-    }
-    #announcementBox {
-      background-color: #eff6ff;
-      border-left: 4px solid #2563eb;
-      color: #1e40af;
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      display: none;
-    }
-    h2 {
-      text-align: center;
-      color: #1f2937;
-      margin-top: 0;
-      margin-bottom: 20px;
-    }
-    .type-tabs {
-      display: flex;
-      background-color: #e5e7eb;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 20px;
-    }
-    .type-tab {
-      flex: 1;
-      text-align: center;
-      padding: 10px 8px;
-      font-size: 15px;
-      font-weight: bold;
-      color: #4b5563;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      user-select: none;
-    }
-    .type-tab.active {
-      background-color: #ffffff;
-      color: #2563eb;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-    .form-group {
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 600;
-      color: #374151;
-    }
-    .optional-tag {
-      font-size: 12px;
-      font-weight: normal;
-      color: #6b7280;
-    }
-    input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 16px;
-      box-sizing: border-box;
-      background-color: #ffffff;
-    }
-    input:focus {
-      outline: none;
-      border-color: #2563eb;
-    }
-    .project-hint {
-      background-color: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-      font-size: 13px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-    }
-    button[type="submit"] {
-      width: 100%;
-      padding: 14px;
-      background-color: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      margin-top: 6px;
-    }
-    button[type="submit"]:hover { background-color: #1d4ed8; }
-    button[type="submit"]:disabled { background-color: #9ca3af; cursor: not-allowed; }
-    #statusMessage {
-      margin-top: 18px;
-      padding: 12px;
-      border-radius: 8px;
-      font-weight: bold;
-      text-align: center;
-      display: none;
-    }
-    .error {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-    #successReceipt {
-      margin-top: 20px;
-      background-color: #f0fdf4;
-      border: 2px solid #22c55e;
-      border-radius: 10px;
-      padding: 20px;
-      display: none;
-    }
-    .receipt-header {
-      text-align: center;
-      color: #15803d;
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-    .screenshot-tip {
-      background-color: #fef08a;
-      color: #854d0e;
-      text-align: center;
-      font-weight: bold;
-      font-size: 14px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      border: 1px dashed #eab308;
-    }
-    .receipt-details {
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 14px;
-      border: 1px solid #bbf7d0;
-      font-size: 15px;
-      line-height: 1.8;
-      color: #1f2937;
-    }
-    .receipt-row {
-      display: flex;
-      border-bottom: 1px solid #f3f4f6;
-      padding: 4px 0;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9 center/cover fixed; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .container { background: rgba(255,255,255,0.96); padding: 32px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); width: 100%; max-width: 460px; box-sizing: border-box; }
+    #bannerImg { width: 100%; border-radius: 8px; margin-bottom: 20px; display: none; object-fit: cover; }
+    #announcementBox { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e40af; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; display: none; }
+    h2 { text-align: center; color: #1f2937; margin: 0 0 20px; }
+    .type-tabs { display: flex; background: #e5e7eb; padding: 4px; border-radius: 10px; margin-bottom: 20px; }
+    .type-tab { flex: 1; text-align: center; padding: 10px 8px; font-size: 15px; font-weight: bold; color: #4b5563; border-radius: 8px; cursor: pointer; transition: 0.2s; user-select: none; }
+    .type-tab.active { background: #fff; color: #2563eb; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: #374151; }
+    .optional-tag { font-size: 12px; font-weight: normal; color: #6b7280; }
+    input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+    input:focus { outline: none; border-color: #2563eb; }
+    .project-hint { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-size: 13px; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px; }
+    button[type="submit"] { width: 100%; padding: 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+    button[type="submit"]:hover { background: #1d4ed8; }
+    button[type="submit"]:disabled { background: #9ca3af; cursor: not-allowed; }
+    #statusMessage { margin-top: 18px; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; display: none; }
+    .error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    #successReceipt { margin-top: 20px; background: #f0fdf4; border: 2px solid #22c55e; border-radius: 10px; padding: 20px; display: none; }
+    .receipt-header { text-align: center; color: #15803d; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+    .screenshot-tip { background: #fef08a; color: #854d0e; text-align: center; font-weight: bold; font-size: 14px; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px; border: 1px dashed #eab308; }
+    .receipt-details { background: #fff; border-radius: 8px; padding: 14px; border: 1px solid #bbf7d0; font-size: 15px; line-height: 1.8; color: #1f2937; }
+    .receipt-row { display: flex; border-bottom: 1px solid #f3f4f6; padding: 4px 0; }
     .receipt-row:last-child { border-bottom: none; }
-    .receipt-label {
-      font-weight: bold;
-      color: #4b5563;
-      width: 90px;
-      flex-shrink: 0;
-    }
-    .receipt-value {
-      color: #111827;
-      word-break: break-all;
-    }
+    .receipt-label { font-weight: bold; color: #4b5563; width: 90px; flex-shrink: 0; }
+    .receipt-value { color: #111827; word-break: break-all; }
   </style>
 </head>
 <body>
-
 <div class="container">
   <img id="bannerImg" src="" alt="活動大圖">
   <h2>產品保固登錄</h2>
   <div id="announcementBox"></div>
-
   <div class="type-tabs" id="typeTabs">
     <div class="type-tab active" data-type="retail" onclick="switchRegType('retail')">一般零售購買</div>
     <div class="type-tab" data-type="project" onclick="switchRegType('project')">建案住戶專案</div>
   </div>
-
   <form id="warrantyForm">
     <div class="form-group">
       <label for="name">客戶姓名</label>
-      <input type="text" id="name" name="name" placeholder="請輸入您的姓名" required>
+      <input type="text" id="name" placeholder="請輸入您的姓名" required>
     </div>
     <div class="form-group">
       <label for="phone">聯絡電話</label>
-      <input type="tel" id="phone" name="phone" placeholder="請輸入手機或市話" required>
+      <input type="tel" id="phone" placeholder="請輸入手機或市話" required>
     </div>
-
     <div id="projectFields" style="display: none;">
       <div class="project-hint">🏢 建案交屋住戶請直接填寫建案名稱與戶別，免輸入產品序號即可完成登錄。</div>
       <div class="form-group">
         <label for="projectName">建案名稱</label>
-        <input type="text" id="projectName" name="projectName" placeholder="請輸入建案名稱（例如：遠雄○○）">
+        <input type="text" id="projectName" placeholder="請輸入建案名稱（例如：遠雄○○）">
       </div>
       <div class="form-group">
         <label for="unitNumber">戶別（棟別／樓層／戶號）</label>
-        <input type="text" id="unitNumber" name="unitNumber" placeholder="例如：A棟 12樓之3">
+        <input type="text" id="unitNumber" placeholder="例如：A棟 12樓之3">
       </div>
     </div>
-
-    <div class="form-group" id="addressGroup">
+    <div class="form-group">
       <label for="address" id="addressLabel">聯絡／安裝地址</label>
-      <input type="text" id="address" name="address" placeholder="請輸入完整地址" required>
+      <input type="text" id="address" placeholder="請輸入完整地址" required>
     </div>
-
     <div class="form-group" id="serialGroup">
       <label for="serial">產品序號</label>
-      <input type="text" id="serial" name="serial" placeholder="請輸入產品機身或保卡上的序號" required>
+      <input type="text" id="serial" placeholder="請輸入產品機身或保卡上的序號" required>
     </div>
-
     <button type="submit" id="submitBtn">提交保固資訊</button>
   </form>
-
   <div id="statusMessage"></div>
-
   <div id="successReceipt">
     <div class="receipt-header">✅ 產品保固已登錄成功！</div>
     <div class="screenshot-tip">📸 請將此畫面「截圖保存」，作為您的保固憑證</div>
     <div class="receipt-details">
-      <div class="receipt-row">
-        <span class="receipt-label">客戶姓名：</span>
-        <span class="receipt-value" id="resName"></span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">聯絡電話：</span>
-        <span class="receipt-value" id="resPhone"></span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label" id="resAddressLabel">聯絡地址：</span>
-        <span class="receipt-value" id="resAddress"></span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">登錄方案：</span>
-        <span class="receipt-value" id="resSerial" style="font-weight:bold; color:#2563eb;"></span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">登錄時間：</span>
-        <span class="receipt-value" id="resDate"></span>
-      </div>
+      <div class="receipt-row"><span class="receipt-label">客戶姓名：</span><span class="receipt-value" id="resName"></span></div>
+      <div class="receipt-row"><span class="receipt-label">聯絡電話：</span><span class="receipt-value" id="resPhone"></span></div>
+      <div class="receipt-row"><span class="receipt-label" id="resAddressLabel">聯絡地址：</span><span class="receipt-value" id="resAddress"></span></div>
+      <div class="receipt-row"><span class="receipt-label">登錄方案：</span><span class="receipt-value" id="resSerial" style="font-weight:bold; color:#2563eb;"></span></div>
+      <div class="receipt-row"><span class="receipt-label">登錄時間：</span><span class="receipt-value" id="resDate"></span></div>
     </div>
   </div>
 </div>
-
 <script>
-  const SCRIPT_URL = "https://google.com";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFU0lOrobwCewqPMGVef9Gq-cQ01wEIN4ahC2S6e_trfNLrZMqzpqqx3z8PgthjANL/exec";
   let currentRegType = "retail";
 
   function switchRegType(type) {
     currentRegType = type;
-    document.querySelectorAll(".type-tab").forEach(function(tab) {
-      tab.classList.toggle("active", tab.dataset.type === type);
-    });
-
-    const projectFields = document.getElementById("projectFields");
-    const projectNameInput = document.getElementById("projectName");
-    const unitNumberInput = document.getElementById("unitNumber");
-    const serialGroup = document.getElementById("serialGroup");
-    const serialInput = document.getElementById("serial");
-    const addressLabel = document.getElementById("addressLabel");
-    const addressInput = document.getElementById("address");
-
+    document.querySelectorAll(".type-tab").forEach(t => t.classList.toggle("active", t.dataset.type === type));
+    const isProj = (type === "project");
+    document.getElementById("projectFields").style.display = isProj ? "block" : "none";
+    document.getElementById("projectName").required = isProj;
+    document.getElementById("unitNumber").required = isProj;
+    document.getElementById("serialGroup").style.display = isProj ? "none" : "block";
+    document.getElementById("serial").required = !isProj;
+    if (!isProj) { document.getElementById("projectName").value = ""; document.getElementById("unitNumber").value = ""; }
+    else { document.getElementById("serial").value = ""; }
+    document.getElementById("addressLabel").innerHTML = isProj ? '聯絡地址 <span class="optional-tag">(選填)</span>' : '聯絡／安裝地址';
+    document.getElementById("address").required = !isProj;
+    document.getElementById("address").placeholder = isProj ? "可選填完整門牌地址" : "請輸入完整地址";
     document.getElementById("statusMessage").style.display = "none";
-
-    if (type === "project") {
-      projectFields.style.display = "block";
-      projectNameInput.required = true;
-      unitNumberInput.required = true;
-
-      serialGroup.style.display = "none";
-      serialInput.required = false;
-      serialInput.value = "";
-
-      addressLabel.innerHTML = '聯絡地址 <span class="optional-tag">(選填)</span>';
-      addressInput.required = false;
-      addressInput.placeholder = "可選填完整門牌地址";
-    } else {
-      projectFields.style.display = "none";
-      projectNameInput.required = false;
-      projectNameInput.value = "";
-      unitNumberInput.required = false;
-      unitNumberInput.value = "";
-
-      serialGroup.style.display = "block";
-      serialInput.required = true;
-
-      addressLabel.innerText = "聯絡／安裝地址";
-      addressInput.required = true;
-      addressInput.placeholder = "請輸入完整地址";
-    }
   }
 
-  window.addEventListener("DOMContentLoaded", function() {
-    fetch(SCRIPT_URL)
-      .then(function(response) { return response.json(); })
-      .then(function(config) {
-        if (config.bannerUrl) {
-          const banner = document.getElementById("bannerImg");
-          banner.src = config.bannerUrl;
-          banner.style.display = "block";
-        }
-        if (config.bgUrl) {
-          document.body.style.backgroundImage = "url('" + config.bgUrl + "')";
-        }
-        if (config.announcement) {
-          const box = document.getElementById("announcementBox");
-          box.innerText = config.announcement;
-          box.style.display = "block";
-        }
-      })
-      .catch(function(err) { console.log("讀取網頁設定失敗：", err); });
+  window.addEventListener("DOMContentLoaded", () => {
+    fetch(SCRIPT_URL).then(r => r.json()).then(c => {
+      if (c.bannerUrl) { const b = document.getElementById("bannerImg"); b.src = c.bannerUrl; b.style.display = "block"; }
+      if (c.bgUrl) document.body.style.backgroundImage = `url('${c.bgUrl}')`;
+      if (c.announcement) { const a = document.getElementById("announcementBox"); a.innerText = c.announcement; a.style.display = "block"; }
+    }).catch(e => console.log("讀取設定失敗：", e));
   });
 
-  const form = document.getElementById("warrantyForm");
-  const submitBtn = document.getElementById("submitBtn");
-const statusMsg = document.getElementById("statusMessage");
-const successReceipt = document.getElementById("successReceipt");
-form.addEventListener("submit", function(e) {
-e.preventDefault();
-submitBtn.disabled = true;
-submitBtn.innerText = currentRegType === "project"
-? "正在登錄建案保固，請稍候..."
-: "正在驗證產品序號，請稍候...";
-statusMsg.style.display = "none";
-successReceipt.style.display = "none";
-const payload = {
-regType: currentRegType,
-name: document.getElementById("name").value,
-phone: document.getElementById("phone").value,
-address: document.getElementById("address").value,
-serial: document.getElementById("serial").value,
-projectName: document.getElementById("projectName").value,
-unitNumber: document.getElementById("unitNumber").value
-};
-fetch(SCRIPT_URL, {
-method: "POST",
-headers: { "Content-Type": "text/plain;charset=utf-8" },
-body: JSON.stringify(payload)
-})
-.then(function(response) { return response.json(); })
-.then(function(result) {
-if (result.status === "success" && result.receipt) {
-document.getElementById("resName").innerText = result.receipt.name;
-document.getElementById("resPhone").innerText = result.receipt.phone;
-document.getElementById("resAddressLabel").innerText = currentRegType === "project" ? "建案戶別：" : "聯絡地址：";
-document.getElementById("resAddress").innerText = result.receipt.address;
-document.getElementById("resSerial").innerText = result.receipt.serial;
-document.getElementById("resDate").innerText = result.receipt.date;
-successReceipt.style.display = "block";
-form.style.display = "none";
-document.getElementById("typeTabs").style.display = "none";
-} else {
-statusMsg.style.display = "block";
-statusMsg.className = "error";
-statusMsg.innerText = result.message;
-}
-})
-.catch(function(error) {
-statusMsg.style.display = "block";
-statusMsg.className = "error";
-statusMsg.innerText = "系統連線發生錯誤，請檢查網路後再試一次。";
-})
-.finally(function() {
-submitBtn.disabled = false;
-submitBtn.innerText = "提交保固資訊";
-});
-});
+  document.getElementById("warrantyForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn"), msg = document.getElementById("statusMessage"), rec = document.getElementById("successReceipt");
+    btn.disabled = true;
+    btn.innerText = currentRegType === "project" ? "正在登錄建案保固，請稍候..." : "正在驗證產品序號，請稍候...";
+    msg.style.display = "none"; rec.style.display = "none";
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        regType: currentRegType,
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        serial: document.getElementById("serial").value,
+        projectName: document.getElementById("projectName").value,
+        unitNumber: document.getElementById("unitNumber").value
+      })
+    }).then(r => r.json()).then(res => {
+      if (res.status === "success" && res.receipt) {
+        document.getElementById("resName").innerText = res.receipt.name;
+        document.getElementById("resPhone").innerText = res.receipt.phone;
+        document.getElementById("resAddressLabel").innerText = currentRegType === "project" ? "建案戶別：" : "聯絡地址：";
+        document.getElementById("resAddress").innerText = res.receipt.address;
+        document.getElementById("resSerial").innerText = res.receipt.serial;
+        document.getElementById("resDate").innerText = res.receipt.date;
+        rec.style.display = "block";
+        document.getElementById("warrantyForm").style.display = "none";
+        document.getElementById("typeTabs").style.display = "none";
+      } else {
+        msg.style.display = "block"; msg.className = "error"; msg.innerText = res.message;
+      }
+    }).catch(() => {
+      msg.style.display = "block"; msg.className = "error"; msg.innerText = "系統連線發生錯誤，請檢查網路後再試一次。";
+    }).finally(() => {
+      btn.disabled = false; btn.innerText = "提交保固資訊";
+    });
+  });
+</script>
+</body>
+</html>
