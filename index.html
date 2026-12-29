@@ -52,8 +52,6 @@
       margin-top: 0;
       margin-bottom: 20px;
     }
-
-    /* 購買類型切換頁籤 */
     .type-tabs {
       display: flex;
       background-color: #e5e7eb;
@@ -78,7 +76,6 @@
       color: #2563eb;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
-
     .form-group {
       margin-bottom: 16px;
     }
@@ -100,6 +97,7 @@
       border-radius: 8px;
       font-size: 16px;
       box-sizing: border-box;
+      background-color: #ffffff;
     }
     input:focus {
       outline: none;
@@ -129,8 +127,6 @@
     }
     button[type="submit"]:hover { background-color: #1d4ed8; }
     button[type="submit"]:disabled { background-color: #9ca3af; cursor: not-allowed; }
-    
-    /* 錯誤訊息樣式 */
     #statusMessage {
       margin-top: 18px;
       padding: 12px;
@@ -144,8 +140,6 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
-
-    /* 成功憑證卡片樣式（方便客戶截圖保存） */
     #successReceipt {
       margin-top: 20px;
       background-color: #f0fdf4;
@@ -186,9 +180,7 @@
       border-bottom: 1px solid #f3f4f6;
       padding: 4px 0;
     }
-    .receipt-row:last-child {
-      border-bottom: none;
-    }
+    .receipt-row:last-child { border-bottom: none; }
     .receipt-label {
       font-weight: bold;
       color: #4b5563;
@@ -208,7 +200,6 @@
   <h2>產品保固登錄</h2>
   <div id="announcementBox"></div>
 
-  <!-- 購買身分切換 -->
   <div class="type-tabs" id="typeTabs">
     <div class="type-tab active" data-type="retail" onclick="switchRegType('retail')">一般零售購買</div>
     <div class="type-tab" data-type="project" onclick="switchRegType('project')">建案住戶專案</div>
@@ -224,12 +215,11 @@
       <input type="tel" id="phone" name="phone" placeholder="請輸入手機或市話" required>
     </div>
 
-    <!-- 建案專屬欄位（預設隱藏） -->
     <div id="projectFields" style="display: none;">
-      <div class="project-hint">🏢 建案交屋住戶請填寫建案名稱與戶別，免輸入產品序號即可完成登錄。</div>
+      <div class="project-hint">🏢 建案交屋住戶請直接填寫建案名稱與戶別，免輸入產品序號即可完成登錄。</div>
       <div class="form-group">
         <label for="projectName">建案名稱</label>
-        <input type="text" id="projectName" name="projectName" placeholder="例如：遠雄○○ / 國泰○○">
+        <input type="text" id="projectName" name="projectName" placeholder="請輸入建案名稱（例如：遠雄○○）">
       </div>
       <div class="form-group">
         <label for="unitNumber">戶別（棟別／樓層／戶號）</label>
@@ -237,13 +227,11 @@
       </div>
     </div>
 
-    <!-- 地址欄位（一般購買必填，建案選填） -->
     <div class="form-group" id="addressGroup">
       <label for="address" id="addressLabel">聯絡／安裝地址</label>
       <input type="text" id="address" name="address" placeholder="請輸入完整地址" required>
     </div>
 
-    <!-- 產品序號欄位（僅一般購買顯示） -->
     <div class="form-group" id="serialGroup">
       <label for="serial">產品序號</label>
       <input type="text" id="serial" name="serial" placeholder="請輸入產品機身或保卡上的序號" required>
@@ -252,10 +240,8 @@
     <button type="submit" id="submitBtn">提交保固資訊</button>
   </form>
 
-  <!-- 錯誤提示區 -->
   <div id="statusMessage"></div>
 
-  <!-- 登錄成功憑證卡片（提醒客戶截圖保存） -->
   <div id="successReceipt">
     <div class="receipt-header">✅ 產品保固已登錄成功！</div>
     <div class="screenshot-tip">📸 請將此畫面「截圖保存」，作為您的保固憑證</div>
@@ -285,15 +271,12 @@
 </div>
 
 <script>
-  // 維持您原有的 Apps Script /exec 網址
   const SCRIPT_URL = "https://google.com";
   let currentRegType = "retail";
 
-  // 切換「一般零售購買」與「建案住戶專案」
   function switchRegType(type) {
     currentRegType = type;
-
-    document.querySelectorAll(".type-tab").forEach(tab => {
+    document.querySelectorAll(".type-tab").forEach(function(tab) {
       tab.classList.toggle("active", tab.dataset.type === type);
     });
 
@@ -322,8 +305,8 @@
     } else {
       projectFields.style.display = "none";
       projectNameInput.required = false;
-      unitNumberInput.required = false;
       projectNameInput.value = "";
+      unitNumberInput.required = false;
       unitNumberInput.value = "";
 
       serialGroup.style.display = "block";
@@ -335,30 +318,29 @@
     }
   }
 
-  // 1. 載入網頁設定
   window.addEventListener("DOMContentLoaded", function() {
     fetch(SCRIPT_URL)
-      .then(response => response.json())
-      .then(config => {
+      .then(function(response) { return response.json(); })
+      .then(function(config) {
         if (config.bannerUrl) {
           const banner = document.getElementById("bannerImg");
           banner.src = config.bannerUrl;
           banner.style.display = "block";
         }
         if (config.bgUrl) {
-          document.body.style.backgroundImage = `url('${config.bgUrl}')`;
+          document.body.style.backgroundImage = "url('" + config.bgUrl + "')";
         }
         if (config.announcement) {
           const box = document.getElementById("announcementBox");
           box.innerText = config.announcement;
           box.style.display = "block";
         }
-})
-.catch(err => console.log("讀取網頁設定失敗：", err));
-});
-// 2. 表單送出與顯示截圖憑證
-const form = document.getElementById("warrantyForm");
-const submitBtn = document.getElementById("submitBtn");
+      })
+      .catch(function(err) { console.log("讀取網頁設定失敗：", err); });
+  });
+
+  const form = document.getElementById("warrantyForm");
+  const submitBtn = document.getElementById("submitBtn");
 const statusMsg = document.getElementById("statusMessage");
 const successReceipt = document.getElementById("successReceipt");
 form.addEventListener("submit", function(e) {
@@ -383,8 +365,8 @@ method: "POST",
 headers: { "Content-Type": "text/plain;charset=utf-8" },
 body: JSON.stringify(payload)
 })
-.then(response => response.json())
-.then(result => {
+.then(function(response) { return response.json(); })
+.then(function(result) {
 if (result.status === "success" && result.receipt) {
 document.getElementById("resName").innerText = result.receipt.name;
 document.getElementById("resPhone").innerText = result.receipt.phone;
@@ -401,12 +383,12 @@ statusMsg.className = "error";
 statusMsg.innerText = result.message;
 }
 })
-.catch(error => {
+.catch(function(error) {
 statusMsg.style.display = "block";
 statusMsg.className = "error";
 statusMsg.innerText = "系統連線發生錯誤，請檢查網路後再試一次。";
 })
-.finally(() => {
+.finally(function() {
 submitBtn.disabled = false;
 submitBtn.innerText = "提交保固資訊";
 });
