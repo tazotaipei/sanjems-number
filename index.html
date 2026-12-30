@@ -108,6 +108,17 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
+    // 1. 自動偵測網址參數切換建案模式與帶入建案名稱
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("mode") === "project") {
+      switchRegType("project");
+      const proj = urlParams.get("project");
+      if (proj) {
+        document.getElementById("projectName").value = proj;
+      }
+    }
+
+    // 2. 讀取後台圖片與公告設定
     fetch(SCRIPT_URL).then(r => r.json()).then(c => {
       if (c.bannerUrl) { const b = document.getElementById("bannerImg"); b.src = c.bannerUrl; b.style.display = "block"; }
       if (c.bgUrl) document.body.style.backgroundImage = `url('${c.bgUrl}')`;
@@ -149,6 +160,7 @@
         msg.style.display = "block"; msg.className = "error"; msg.innerText = res.message;
       }
     }).catch(() => {
+
       msg.style.display = "block"; msg.className = "error"; msg.innerText = "系統連線發生錯誤，請檢查網路後再試一次。";
     }).finally(() => {
       btn.disabled = false; btn.innerText = "提交保固資訊";
